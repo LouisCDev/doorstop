@@ -2,11 +2,7 @@
 
 Closes SSH and RDP ports that are open to the whole internet. Every 15 minutes it checks security group rules in one region, removes any that expose port 22 or 3389 to `0.0.0.0/0` or `::/0`, and emails what it did.
 
-```mermaid
-flowchart LR
-  S[Every 15 minutes] --> L[Lambda] --> EC2[Security group rules]
-  L -- removed a rule --> SNS[SNS email]
-```
+![doorstop architecture on AWS](docs/architecture.png)
 
 **This changes your account.** To keep a rule, tag its security group `doorstop=allow`; IAM also refuses to touch tagged groups. To only report, set `dry_run = true`.
 
